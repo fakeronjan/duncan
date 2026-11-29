@@ -36,6 +36,7 @@ SHRINK_K average games; the 80+ columns count window games at 80 or more.
 import json
 import math
 import os
+import re
 
 import pandas as pd
 
@@ -54,7 +55,9 @@ OUT = 'docs/data/rivalries'
 
 
 def _slug(name):
-    return name.replace(' ', '_')
+    """Same rule as generate_data.slug (the team-page slugs), so a pair's file
+    name matches the slugs the page builds it from ("St. Louis Rams" -> St__Louis_Rams)."""
+    return re.sub(r'[^\w]', '_', name).strip('_')
 
 
 def _write_if_changed(path, obj):
@@ -157,12 +160,18 @@ def build(dm_all, display_name, games_csv='all_nba_games.csv', log=print):
     os.makedirs(f'{OUT}/pairs', exist_ok=True)
     os.makedirs(f'{OUT}/seasons', exist_ok=True)
     changed = 0
+    written = set()
     for (a, b), ms in meetings.items():
+        written.add(f"{_slug(a)}__{_slug(b)}.json")
         changed += _write_if_changed(f"{OUT}/pairs/{_slug(a)}__{_slug(b)}.json", {
             'a': a, 'b': b, 'slug': f"{_slug(a)}__{_slug(b)}", 'first': ms[0]['season'],
             'meetings': ms, 'upcoming': upcoming.get((a, b)),
         })
 
+    for f in os.listdir(f'{OUT}/pairs'):       # pair files from an older naming, or pairs no longer present
+        if f.endswith('.json') and f not in written:
+            os.remove(f'{OUT}/pairs/{f}')
+            changed += 1
     scores, seasons, prev_rank, current = {}, [], {}, None
     for S in range(first_season, cur + 1):
         rows = _season_table(meetings, S, display_name, first_season)
