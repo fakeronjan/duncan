@@ -1060,6 +1060,13 @@ _dm_all = daily_matchups.build_cached(
     _dm_seasons, _dm_games, _dm_ratings, lambda s: REGULAR_SEASON_GAMES.get(s, 82), _conf_of, _div_of,
     _sim_rs_end, _dm_cup, _dm_start)
 daily_matchups.add_juice(_dm_all, {s for s in _dm_seasons if s != _dm_live})
+
+# ── Rivalries tab (docs/data/rivalries/) ────────────────────────────────────
+# Every franchise pair's series, ratings and meetings (rivalries.py); built
+# from the canonical names above, before the era display names are added.
+import rivalries
+print("Writing rivalries/...")
+rivalries.build(_dm_all, display_name)
 # Era names for display (Bullets, not Wizards, in 1985); 'home'/'away' stay
 # canonical so team links resolve. Only written where the two differ.
 for _s, _days in _dm_all.items():
