@@ -25,12 +25,14 @@ N_SIMS = 10_000            # every snapshot, playoffs included (fleet standard s
 CHUNK = 200_000
 
 # (first season, A, home court pts), fit per decade.
+# Refit 2026-12 for the mock-game ratings (smaller rating gaps): same procedure as the original fit,
+# new value = old value x (refit on new ratings / refit on old ratings). research: goat-face-validity-2026-12/shrink
 ERA_PARAMS = [
-    (1977, 0.0889, 4.98),
-    (1990, 0.0913, 3.89),
-    (2000, 0.0843, 3.67),
-    (2010, 0.0829, 3.17),
-    (2021, 0.0726, 2.05),
+    (1977, 0.1096, 4.04),
+    (1990, 0.1142, 3.11),
+    (2000, 0.1074, 2.88),
+    (2010, 0.1048, 2.51),
+    (2021, 0.0933, 1.60),
 ]
 BUBBLE_START = pd.Timestamp('2020-07-30')
 # Ratings aren't fixed for the rest of the season: each simulation gives
@@ -39,7 +41,7 @@ BUBBLE_START = pd.Timestamp('2020-07-30')
 # league's ratings actually moved from each date to the end of the regular
 # season. Zero once the regular season is over. (Same fix as DILLON: fixed
 # ratings made early-season odds overconfident.)
-DRIFT_SD0, DRIFT_K = 3.90, 0.63
+DRIFT_SD0, DRIFT_K = 3.09, 0.63   # 2026-12 refit (was 3.90; shape kept)
 # Offseason uncertainty (2026-10-15): early-season odds ran overconfident at
 # the edges (1978-2026, first night: 95-99% teams made it 92% of the time,
 # under-5% teams 6%), because ratings going into a season still carry last
@@ -47,7 +49,7 @@ DRIFT_SD0, DRIFT_K = 3.90, 0.63
 # per-team SD of PRESEASON_SD on opening day, fading linearly to zero over
 # PRESEASON_DAYS (a month by Ronjan's call: old games stay in the ratings a
 # while), combined with the drift above in quadrature.
-PRESEASON_SD, PRESEASON_DAYS = 4.0, 30   # 4.0: best early-season log loss of 0-8 (3-4 tie overall)
+PRESEASON_SD, PRESEASON_DAYS = 2.5, 30   # 4.0 was the best early-season log loss of 0-8 (3-4 tie overall); x opening-month rating error ratio for the 2026-12 ratings
 
 # New teams (2026-10-15): a name the ratings engine hasn't seen starts from
 # nothing, so one game set its rating (1996 Grizzlies +13.8 and No. 1 after
@@ -63,7 +65,7 @@ RELOCATED_FROM = {
     'Sacramento Kings': 'Kansas City Kings', 'Memphis Grizzlies': 'Vancouver Grizzlies',
     'New Orleans Pelicans': 'Charlotte Hornets', 'Oklahoma City Thunder': 'Seattle SuperSonics',
 }
-EXPANSION_PRIOR = -7.7
+EXPANSION_PRIOR = -5.6   # 2026-12 refit (was -7.7): the same seven teams' mean on the new ratings
 NEW_TEAM_GAMES = 30
 
 # Playoff pedigree (2026-10-21): in postseason games a team gets extra rating
@@ -74,7 +76,7 @@ NEW_TEAM_GAMES = 30
 # history; the regular-season effect is small (+0.6 for a defending champ),
 # so it applies to the bracket only. Same franchise name only: a relocated
 # team starts without it.
-PEDIGREE_PTS = (3.0, 2.0, 1.0)
+PEDIGREE_PTS = (2.3, 1.5, 0.7)   # 2026-12 refit (was (3.0, 2.0, 1.0))
 
 
 def pedigree(season, games):

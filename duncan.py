@@ -293,6 +293,21 @@ def _neutral_mask(df):
     return df['is_neutral'].fillna(0).to_numpy().astype(bool)
 
 
+# Mock games (2026-12, the fleet's shortened-season damping): every team-rating solve adds
+# RIDGE_LAM mock games per team against an average opponent at a 0 margin, so a team keeps about
+# E / (E + RIDGE_LAM) of its rating, E = its recency-weighted games in the window. RIDGE_LAM is 20% of a
+# median team's full regular season of evidence in this window (E_full = 32.01 weighted games): a full season
+# barely moves, a short one (or the first weeks of a season) is pulled toward average in proportion.
+RIDGE_LAM = 6.402
+
+
+def _with_mock_games(X, y, w, n_cols):
+    """Append RIDGE_LAM-weighted rows pulling the first n_cols columns (team ratings) toward 0."""
+    R = np.zeros((n_cols, X.shape[1]))
+    R[np.arange(n_cols), np.arange(n_cols)] = 1.0
+    return np.vstack([X, R]), np.concatenate([y, np.zeros(n_cols)]), np.concatenate([w, np.full(n_cols, RIDGE_LAM)])
+
+
 def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
     """
     Solve for team OFFENSIVE + DEFENSIVE WLS ratings.
@@ -372,6 +387,8 @@ def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
     y[-1] = 0.0
     w[-1] = 1.0e8
 
+    X, y, w = _with_mock_games(X, y, w, 2 * n_teams)
+
     sqrt_w = np.sqrt(w)
     Xw = X * sqrt_w[:, None]
     yw = y * sqrt_w
@@ -432,6 +449,8 @@ def _solve_wls(window_df, hca, weighting_mode, margin_transform, margin_cap):
     X[-1, :] = 1.0
     y[-1] = 0.0
     w[-1] = 1.0e8
+
+    X, y, w = _with_mock_games(X, y, w, n_teams)
 
     sqrt_w = np.sqrt(w)
     Xw = X * sqrt_w[:, None]
