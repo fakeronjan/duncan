@@ -1,0 +1,29 @@
+{
+ "2023": {
+  "date": "2023-12-09",
+  "home": "Los Angeles Lakers",
+  "home_pts": 123,
+  "away": "Indiana Pacers",
+  "away_pts": 109,
+  "venue": "T-Mobile Arena",
+  "neutral": true
+ },
+ "2024": {
+  "date": "2024-12-17",
+  "home": "Oklahoma City Thunder",
+  "home_pts": 81,
+  "away": "Milwaukee Bucks",
+  "away_pts": 97,
+  "venue": "T-Mobile Arena",
+  "neutral": true
+ },
+ "2025": {
+  "date": "2025-12-16",
+  "home": "New York Knicks",
+  "home_pts": 124,
+  "away": "San Antonio Spurs",
+  "away_pts": 113,
+  "venue": "T-Mobile Arena",
+  "neutral": true
+ }
+}

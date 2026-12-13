@@ -6,6 +6,8 @@ from bs4 import BeautifulSoup
 import requests
 import pandas as pd
 import numpy as np
+
+import cup_finals
 from datetime import datetime, date
 
 # =========================================================
@@ -52,13 +54,9 @@ REGULAR_SEASON_GAMES = {
 # the regular-season W-L record for either participant - both finalists
 # play 82 RS games on top of this one. The data still includes the game
 # (it's a real on-court signal for ratings) but standings exclude it.
-# Season uses the calendar year of the Finals (2024 = the 2023-24 season).
-NBA_CUP_FINAL_DATES = {
-    '2023-12-09',  # 2023-24 NBA Cup
-    '2024-12-17',  # 2024-25 NBA Cup
-    '2025-12-16',  # 2025-26 NBA Cup
-    '2026-12-11',  # 2026-27 NBA Cup (Celtics 94, Spurs 84)
-}
+# The final's date comes from ESPN, which labels the game (cup_finals.py, kept in cup_finals.json);
+# filled in at the start of each run.
+NBA_CUP_FINAL_DATES = set()
 
 # Same-market rebrand consolidation. Maps historical team names to current
 # canonical names so a single franchise's history reads as one team across
@@ -201,7 +199,32 @@ def neutral_flags(raw_df):
         neu |= site.str.contains(key, regex=False) & (raw_df['home_team_name'] == team)
     date = pd.to_datetime(raw_df['date_game'], format='%a, %b %d, %Y')
     neu |= (raw_df['season'] == 2020) & (date >= BUBBLE_START)
+    if 'neutral_site' in raw_df:   # an NBA Cup final added from ESPN (add_cup_finals), with ESPN's flag
+        neu |= raw_df['neutral_site'].astype('boolean').fillna(False).astype(bool)
     return neu.astype(int)
+
+
+def add_cup_finals(raw_df, cups):
+    """NBA Cup finals basketball-reference doesn't list yet (it adds each some time after the game): ESPN's
+    (cup_finals.py), as a game row in the scrape's format at ESPN's site and neutral flag. Not added once
+    the scrape has the game."""
+    dates = pd.to_datetime(raw_df['date_game'], format='%a, %b %d, %Y')
+    rows = []
+    for y, g in cups.items():
+        if not g:
+            continue
+        season = int(y) + 1   # seasons are the Finals' year
+        here = raw_df['season'] == season
+        known = set(raw_df.loc[here, 'home_team_name']) | set(raw_df.loc[here, 'visitor_team_name'])
+        h, a = cup_finals.canon(g['home'], known), cup_finals.canon(g['away'], known)
+        d = pd.Timestamp(g['date'])
+        if ((dates == d) & raw_df['home_team_name'].isin([h, a]) & raw_df['visitor_team_name'].isin([h, a])).any():
+            continue
+        rows.append({'date_game': d.strftime('%a, %b ') + str(d.day) + d.strftime(', %Y'), 'visitor_team_name': a,
+                     'visitor_pts': g['away_pts'], 'home_team_name': h, 'home_pts': g['home_pts'], 'game_remarks': 'NBA Cup',
+                     'season': season, 'arena_name': g.get('venue', ''), 'neutral_site': bool(g.get('neutral', True))})
+        print(f"  NBA Cup final {g['date']} added from ESPN ({a} at {h}, {g.get('venue', '')})")
+    return pd.concat([raw_df, pd.DataFrame(rows)], ignore_index=True) if rows else raw_df
 
 
 def prepare_game_data(raw_df):
@@ -892,8 +915,8 @@ def assemble_final(master_df, ratings_df, standings_df):
     final_df['cup_runnerup'] = 0
 
     if 'is_nba_cup_final' in master_df.columns:
-        cup_finals = master_df[master_df['is_nba_cup_final'] == 1]
-        for _, game in cup_finals.iterrows():
+        cup_games = master_df[master_df["is_nba_cup_final"] == 1]
+        for _, game in cup_games.iterrows():
             if game['home_win'] == 1:
                 champion, runner_up = game['home_team_name'], game['visitor_team_name']
             else:
@@ -963,14 +986,23 @@ if __name__ == "__main__":
     existing_games = pd.read_csv("loaded_nba_games.csv")
     raw_df = scrape_games(MIN_SEASON, max_season, existing_games)
 
-    # 2. Prepare game data
+    # 2. Prepare game data (NBA Cup finals first: cup_finals.py finds each from ESPN's label, and one
+    #    basketball-reference doesn't list yet is added from ESPN)
+    cups, new_cups = cup_finals.update('nba')
+    NBA_CUP_FINAL_DATES.update(v['date'] for v in cups.values() if v)
+    raw_df = add_cup_finals(raw_df, cups)
     master_df = prepare_game_data(raw_df)
+    # A newly found final can add a game day and changes its teams' records: every cached day from it on
+    # is recomputed (ratings and standings)
+    redo_from = min((cups[str(y)]['date'] for y in new_cups), default=None)
 
     # 3. Ratings
     try:
         existing_ratings = pd.read_csv("duncan_ratings.csv")
     except FileNotFoundError:
         existing_ratings = pd.DataFrame(columns=['name', 'rating', 'rank', 'ranking_date', 'ranking_id', 'season'])
+    if redo_from and len(existing_ratings):
+        existing_ratings = existing_ratings[existing_ratings['ranking_date'].astype(str) < redo_from]
     ratings_df = compute_ratings(master_df, existing_ratings)
 
     # 4. Standings
@@ -978,6 +1010,8 @@ if __name__ == "__main__":
         existing_standings = pd.read_csv("daily_standings.csv")
     except FileNotFoundError:
         existing_standings = pd.DataFrame(columns=['name', 'wins', 'losses', 'record', 'ranking_id', 'ranking_date', 'season'])
+    if redo_from and len(existing_standings):
+        existing_standings = existing_standings[existing_standings['ranking_date'].astype(str) < redo_from]
     standings_df = compute_standings(master_df, existing_standings)
 
     # 5. Final merge
