@@ -25,5 +25,14 @@
   "away_pts": 113,
   "venue": "T-Mobile Arena",
   "neutral": true
+ },
+ "2026": {
+  "date": "2026-12-11",
+  "home": "Boston Celtics",
+  "home_pts": 94,
+  "away": "San Antonio Spurs",
+  "away_pts": 84,
+  "venue": "Hinkle Fieldhouse",
+  "neutral": true
  }
 }
