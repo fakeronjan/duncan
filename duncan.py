@@ -57,6 +57,7 @@ NBA_CUP_FINAL_DATES = {
     '2023-12-09',  # 2023-24 NBA Cup
     '2024-12-17',  # 2024-25 NBA Cup
     '2025-12-16',  # 2025-26 NBA Cup
+    '2026-12-11',  # 2026-27 NBA Cup (Celtics 94, Spurs 84)
 }
 
 # Same-market rebrand consolidation. Maps historical team names to current
