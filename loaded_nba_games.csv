@@ -60117,16 +60117,16 @@ date_game,game_start_time,visitor_team_name,visitor_pts,home_team_name,home_pts,
 "Sun, Dec 20, 2026",8:00p,Golden State Warriors,116,Milwaukee Bucks,101,Box Score,,"17,341",,2027,Fiserv Forum,2:15
 "Sun, Dec 20, 2026",7:00p,San Antonio Spurs,109,New Orleans Pelicans,96,Box Score,,"16,232",,2027,Smoothie King Center,2:16
 "Sun, Dec 20, 2026",3:30p,Houston Rockets,106,Toronto Raptors,108,Box Score,,"19,800",,2027,Scotiabank Arena,2:23
-"Mon, Dec 21, 2026",7:30p,Portland Trail Blazers,,Brooklyn Nets,,,,,,2027,Barclays Center,
-"Mon, Dec 21, 2026",7:00p,Philadelphia 76ers,,Charlotte Hornets,,,,,,2027,Spectrum Center,
-"Mon, Dec 21, 2026",7:00p,New York Knicks,,Cleveland Cavaliers,,,,,,2027,Rocket Arena,
-"Mon, Dec 21, 2026",10:30p,Denver Nuggets,,Los Angeles Clippers,,,,,,2027,Intuit Dome,
-"Mon, Dec 21, 2026",10:00p,Indiana Pacers,,Los Angeles Lakers,,,,,,2027,Crypto.com Arena,
-"Mon, Dec 21, 2026",7:30p,Chicago Bulls,,Miami Heat,,,,,,2027,Kaseya Center,
-"Mon, Dec 21, 2026",8:00p,Phoenix Suns,,Minnesota Timberwolves,,,,,,2027,Target Center,
-"Mon, Dec 21, 2026",8:00p,Memphis Grizzlies,,New Orleans Pelicans,,,,,,2027,Smoothie King Center,
-"Mon, Dec 21, 2026",7:00p,Sacramento Kings,,Orlando Magic,,,,,,2027,Kia Center,
-"Mon, Dec 21, 2026",8:00p,Milwaukee Bucks,,San Antonio Spurs,,,,,,2027,Frost Bank Center,
+"Mon, Dec 21, 2026",7:30p,Portland Trail Blazers,95,Brooklyn Nets,112,Box Score,,"18,013",,2027,Barclays Center,2:22
+"Mon, Dec 21, 2026",7:00p,Philadelphia 76ers,96,Charlotte Hornets,107,Box Score,,"19,693",,2027,Spectrum Center,2:20
+"Mon, Dec 21, 2026",7:00p,New York Knicks,100,Cleveland Cavaliers,107,Box Score,,"19,432",,2027,Rocket Arena,2:16
+"Mon, Dec 21, 2026",10:30p,Denver Nuggets,126,Los Angeles Clippers,88,Box Score,,"17,927",,2027,Intuit Dome,2:08
+"Mon, Dec 21, 2026",10:00p,Indiana Pacers,108,Los Angeles Lakers,109,Box Score,,"19,057",,2027,Crypto.com Arena,2:14
+"Mon, Dec 21, 2026",7:30p,Chicago Bulls,122,Miami Heat,128,Box Score,,"19,775",,2027,Kaseya Center,2:30
+"Mon, Dec 21, 2026",8:00p,Phoenix Suns,119,Minnesota Timberwolves,113,Box Score,,"18,978",,2027,Target Center,2:23
+"Mon, Dec 21, 2026",8:00p,Memphis Grizzlies,102,New Orleans Pelicans,90,Box Score,,"16,355",,2027,Smoothie King Center,2:15
+"Mon, Dec 21, 2026",7:00p,Sacramento Kings,103,Orlando Magic,136,Box Score,,"17,578",,2027,Kia Center,2:18
+"Mon, Dec 21, 2026",8:00p,Milwaukee Bucks,103,San Antonio Spurs,118,Box Score,,"18,771",,2027,Frost Bank Center,2:09
 "Tue, Dec 22, 2026",10:30p,Dallas Mavericks,,Golden State Warriors,,,,,,2027,Chase Center,
 "Tue, Dec 22, 2026",8:00p,Detroit Pistons,,Oklahoma City Thunder,,,,,,2027,Paycom Center,
 "Tue, Dec 22, 2026",7:00p,Toronto Raptors,,Washington Wizards,,,,,,2027,Capital One Arena,
@@ -60282,12 +60282,12 @@ date_game,game_start_time,visitor_team_name,visitor_pts,home_team_name,home_pts,
 "Mon, Jan 11, 2027",9:30p,Cleveland Cavaliers,,Minnesota Timberwolves,,,,,,2027,Target Center,
 "Mon, Jan 11, 2027",7:00p,Denver Nuggets,,New York Knicks,,,,,,2027,Madison Square Garden (IV),
 "Mon, Jan 11, 2027",7:00p,Atlanta Hawks,,Washington Wizards,,,,,,2027,Capital One Arena,
-"Tue, Jan 12, 2027",11:00p,Sacramento Kings,,Golden State Warriors,,,,,,2027,Chase Center,
+"Tue, Jan 12, 2027",10:00p,Sacramento Kings,,Golden State Warriors,,,,,,2027,Chase Center,
 "Tue, Jan 12, 2027",8:00p,Dallas Mavericks,,Memphis Grizzlies,,,,,,2027,FedExForum,
 "Tue, Jan 12, 2027",7:30p,Brooklyn Nets,,Miami Heat,,,,,,2027,Kaseya Center,
 "Tue, Jan 12, 2027",8:00p,Denver Nuggets,,Milwaukee Bucks,,,,,,2027,Fiserv Forum,
 "Tue, Jan 12, 2027",8:00p,Washington Wizards,,Philadelphia 76ers,,,,,,2027,Xfinity Mobile Arena,
-"Tue, Jan 12, 2027",10:00p,Orlando Magic,,Portland Trail Blazers,,,,,,2027,Moda Center,
+"Tue, Jan 12, 2027",11:00p,Orlando Magic,,Portland Trail Blazers,,,,,,2027,Moda Center,
 "Tue, Jan 12, 2027",7:30p,Detroit Pistons,,Toronto Raptors,,,,,,2027,Scotiabank Arena,
 "Tue, Jan 12, 2027",9:00p,Chicago Bulls,,Utah Jazz,,,,,,2027,Delta Center,
 "Wed, Jan 13, 2027",7:00p,Cleveland Cavaliers,,Atlanta Hawks,,,,,,2027,State Farm Arena,
