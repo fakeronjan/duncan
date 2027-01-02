@@ -59822,3 +59822,9 @@ season,date_game,visitor_team_name,visitor_pts,home_team_name,home_pts,is_neutra
 2027,2026-12-31,Miami Heat,109,Oklahoma City Thunder,114,0,-5.0,5.0,0,1,9998,59821,W,L,W 114-109 vs. Miami Heat,L 109-114 @ Oklahoma City Thunder,0
 2027,2026-12-31,New York Knicks,102,Phoenix Suns,121,0,-19.0,19.0,0,1,9998,59822,W,L,W 121-102 vs. New York Knicks,L 102-121 @ Phoenix Suns,0
 2027,2026-12-31,Brooklyn Nets,129,Sacramento Kings,105,0,24.0,-24.0,1,0,9998,59823,L,W,L 105-129 vs. Brooklyn Nets,W 129-105 @ Sacramento Kings,0
+2027,2027-01-01,Orlando Magic,104,Detroit Pistons,119,0,-15.0,15.0,0,1,9999,59824,W,L,W 119-104 vs. Orlando Magic,L 104-119 @ Detroit Pistons,0
+2027,2027-01-01,Dallas Mavericks,114,Houston Rockets,104,0,10.0,-10.0,1,0,9999,59825,L,W,L 104-114 vs. Dallas Mavericks,W 114-104 @ Houston Rockets,0
+2027,2027-01-01,Philadelphia 76ers,113,Milwaukee Bucks,101,0,12.0,-12.0,1,0,9999,59826,L,W,L 101-113 vs. Philadelphia 76ers,W 113-101 @ Milwaukee Bucks,0
+2027,2027-01-01,Los Angeles Clippers,95,Toronto Raptors,130,0,-35.0,35.0,0,1,9999,59827,W,L,W 130-95 vs. Los Angeles Clippers,L 95-130 @ Toronto Raptors,0
+2027,2027-01-01,Boston Celtics,121,Utah Jazz,107,0,14.0,-14.0,1,0,9999,59828,L,W,L 107-121 vs. Boston Celtics,W 121-107 @ Utah Jazz,0
+2027,2027-01-01,San Antonio Spurs,120,Washington Wizards,101,0,19.0,-19.0,1,0,9999,59829,L,W,L 101-120 vs. San Antonio Spurs,W 120-101 @ Washington Wizards,0
